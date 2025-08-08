@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Ustoz AI - SMS Kod Generator</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+
+    body {
+
+      font-family: 'Segoe UI', sans-serif;
+
+      background: linear-gradient(to right, #0077cc, #00bfff);
+
+      color: white;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      height: 100vh;
+
+      margin: 0;
+
+    }
+
+    .container {
+
+      background: rgba(255, 255, 255, 0.1);
+
+      padding: 30px;
+
+      border-radius: 12px;
+
+      text-align: center;
+
+      width: 90%;
+
+      max-width: 350px;
+
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+
+    }
+
+    h1 {
+
+      font-size: 24px;
+
+      margin-bottom: 20px;
+
+    }
+
+    .phone, .code {
+
+      font-size: 22px;
+
+      margin: 10px 0;
+
+      font-weight: bold;
+
+    }
+
+    .timer {
+
+      font-size: 14px;
+
+      margin-top: 10px;
+
+      color: #e0f7ff;
+
+    }
+
+    .brand {
+
+      font-size: 12px;
+
+      margin-top: 20px;
+
+      opacity: 0.8;
+
+    }
+
+    .copy-btn {
+
+      margin-top: 15px;
+
+      padding: 8px 16px;
+
+      background: white;
+
+      color: #0077cc;
+
+      border: none;
+
+      border-radius: 6px;
+
+      cursor: pointer;
+
+      font-weight: bold;
+
+    }
+
+    .copy-btn:hover {
+
+      background: #e0f0ff;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>📲 Ustoz AI Kod Generator</h1>
+
+    <div class="phone" id="phone">+998 XX XXX XX XX</div>
+
+    <div class="code" id="code">Kod: 0000</div>
+
+    <div class="timer" id="timer">Yangi kod: 60 soniyadan so‘ng</div>
+
+    <button class="copy-btn" onclick="copyCode()">📋 Kodni nusxalash</button>
+
+    <div class="brand">Ustoz AI loyihasi uchun maxsus</div>
+
+  </div>
+
+  <script>
+
+    let countdown = 60;
+
+    function generatePhoneNumber() {
+
+      let operator = Math.floor(Math.random() * 90 + 10);
+
+      let part1 = Math.floor(Math.random() * 900 + 100);
+
+      let part2 = Math.floor(Math.random() * 90 + 10);
+
+      let part3 = Math.floor(Math.random() * 90 + 10);
+
+      return `+998 ${operator} ${part1} ${part2} ${part3}`;
+
+    }
+
+    function generateCode() {
+
+      return Math.floor(1000 + Math.random() * 9000); // 4 xonali kod
+
+    }
+
+    function updateDisplay() {
+
+      document.getElementById("phone").textContent = generatePhoneNumber();
+
+      const newCode = generateCode();
+
+      document.getElementById("code").textContent = "Kod: " + newCode;
+
+      countdown = 60;
+
+    }
+
+    function updateTimer() {
+
+      countdown--;
+
+      document.getElementById("timer").textContent = `Yangi kod: ${countdown} soniyadan so‘ng`;
+
+      if (countdown <= 0) updateDisplay();
+
+    }
+
+    function copyCode() {
+
+      const codeText = document.getElementById("code").textContent.replace("Kod: ", "");
+
+      navigator.clipboard.writeText(codeText);
+
+      alert("Kod nusxalandi: " + codeText);
+
+    }
+
+    updateDisplay();
+
+    setInterval(updateTimer, 1000);
+
+  </script>
+
+</body>
+
+</html>
